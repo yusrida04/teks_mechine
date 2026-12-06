@@ -22,6 +22,7 @@
 	let pendingRefilledReels = $state<ReelKey[]>([]);
 	let submittingUse = $state(false);
 	let useNotice = $state<string | null>(null);
+	let useButtonEnter = $state(false);
 
 	let showAddModal = $state(false);
 	let showUsedModal = $state(false);
@@ -97,6 +98,7 @@
 		if (spinning || leverPulled) return;
 
 		useNotice = null;
+		useButtonEnter = false;
 		const reducedMotion =
 			typeof window !== 'undefined' &&
 			window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -145,6 +147,7 @@
 		if (nextStopped.size >= 3) {
 			spinning = false;
 			visibleResultCount = 3;
+			useButtonEnter = true;
 		}
 	}
 
@@ -154,8 +157,8 @@
 	}
 </script>
 
-<div class="mx-auto -my-5 flex min-h-dvh w-full max-w-5xl flex-col py-5 sm:-my-8 sm:py-8">
-	<header class="mb-6 flex flex-wrap items-center justify-between gap-3 sm:mb-8">
+<div class="page-shell mx-auto flex w-full max-w-5xl flex-col">
+	<header class="page-header mb-6 flex flex-wrap items-center justify-between gap-3 sm:mb-8">
 		<h1 class="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
 			Mesin Brief Web
 		</h1>
@@ -197,7 +200,7 @@
 		</div>
 	</header>
 
-	<main class="flex flex-1 flex-col items-center justify-center">
+	<main class="page-main flex flex-1 flex-col items-center justify-center">
 		<SlotMachine
 			{optionsByReel}
 			result={currentResult}
@@ -215,16 +218,12 @@
 			visibleCount={visibleResultCount}
 			{hasSpun}
 			{canUse}
+			animateUseButton={useButtonEnter}
+			{useNotice}
 			isAuthenticated={data.authenticated}
 			{submittingUse}
 			onUseCombination={handleUseCombination}
 		/>
-
-		{#if useNotice}
-			<p class="mt-3 rounded-xl border-2 border-(--outline)] bg-(--reel-bg)] px-4 py-2 text-xs font-semibold sm:text-sm">
-				{useNotice}
-			</p>
-		{/if}
 	</main>
 </div>
 
