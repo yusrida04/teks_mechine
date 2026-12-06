@@ -1,0 +1,66 @@
+-- Tabel options untuk Mesin Brief Web
+create table if not exists public.options (
+	id uuid primary key default gen_random_uuid(),
+	reel text not null check (reel in ('tema', 'jenis_web', 'font')),
+	label text not null,
+	status text not null default 'tersedia' check (status in ('tersedia', 'terpakai')),
+	created_at timestamptz not null default now(),
+	used_at timestamptz null
+);
+
+-- Aktifkan Row Level Security (akses tulis hanya lewat server dengan service role key)
+alter table public.options enable row level security;
+
+-- Seed opsi awal
+insert into public.options (reel, label)
+values
+	('tema', 'Anime'),
+	('tema', 'BTS'),
+	('tema', 'Ghibli'),
+	('tema', 'Y2K'),
+	('tema', 'Coquette'),
+	('tema', 'Cyberpunk'),
+	('tema', 'Brutalism'),
+	('tema', 'Minimalist'),
+	('tema', 'Retro 90s'),
+	('tema', 'Vaporwave'),
+	('tema', 'Cottagecore'),
+	('tema', 'Dark Academia'),
+	('tema', 'Bauhaus'),
+	('tema', 'Memphis'),
+	('tema', 'Lo-fi'),
+	('tema', 'Glassmorphism'),
+	('tema', 'Neo-Pop'),
+	('tema', 'Pastel Goth'),
+	('tema', 'Pixel Art'),
+	('tema', 'Art Deco'),
+	('jenis_web', 'Landing Page'),
+	('jenis_web', 'Portofolio'),
+	('jenis_web', 'Link-in-Bio'),
+	('jenis_web', 'Undangan Digital'),
+	('jenis_web', 'Halaman 404'),
+	('jenis_web', 'Toko Online'),
+	('jenis_web', 'Blog Pribadi'),
+	('jenis_web', 'Profil Komunitas'),
+	('jenis_web', 'Menu Kafe'),
+	('jenis_web', 'Katalog Produk'),
+	('jenis_web', 'Galeri Foto'),
+	('jenis_web', 'Kartu Nama Digital'),
+	('jenis_web', 'Dashboard Pribadi'),
+	('jenis_web', 'Halaman Event'),
+	('jenis_web', 'Papan Pengumuman'),
+	('font', 'Playfair Display'),
+	('font', 'Caveat'),
+	('font', 'Press Start 2P'),
+	('font', 'Syne'),
+	('font', 'Space Grotesk'),
+	('font', 'Instrument Serif'),
+	('font', 'Silkscreen'),
+	('font', 'Bricolage Grotesque'),
+	('font', 'DM Serif Display'),
+	('font', 'Pacifico'),
+	('font', 'JetBrains Mono'),
+	('font', 'Fraunces'),
+	('font', 'Rubik Bubbles'),
+	('font', 'Cormorant Garamond'),
+	('font', 'Bebas Neue');

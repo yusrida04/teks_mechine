@@ -1,0 +1,70 @@
+<script lang="ts">
+	import { REEL_LIST, type SpinResult } from '#lib/types.js';
+
+	interface Props {
+		result: SpinResult;
+		visibleCount: number;
+		hasSpun: boolean;
+		canUse: boolean;
+		isAuthenticated: boolean;
+		submittingUse: boolean;
+		onUseCombination: () => void;
+	}
+
+	let {
+		result,
+		visibleCount,
+		hasSpun,
+		canUse,
+		isAuthenticated,
+		submittingUse,
+		onUseCombination
+	}: Props = $props();
+
+	function getFontStyle(reelKey: string, label: string | undefined): string | undefined {
+		if (reelKey !== 'font' || !label) return undefined;
+		return `'${label}', 'Space Grotesk', sans-serif`;
+	}
+</script>
+
+<section class="results-section mt-6 flex flex-col items-center gap-4" aria-label="Hasil putaran">
+	<div class="results-grid">
+		{#each REEL_LIST as meta, index (meta.key)}
+			{@const item = result[meta.key]}
+			{@const isVisible = index < visibleCount}
+			<div class="result-card">
+				<span class="text-[0.7rem] font-semibold tracking-wider uppercase opacity-75 sm:text-xs">
+					{meta.resultTitle}
+				</span>
+				<p
+					class="mt-1.5 line-clamp-2 text-sm font-bold leading-snug sm:text-lg"
+					style:font-family={isVisible ? getFontStyle(meta.key, item?.label) : undefined}
+				>
+					{#if isVisible && item}
+						{item.label}
+					{:else}
+						—
+					{/if}
+				</p>
+			</div>
+		{/each}
+	</div>
+
+	{#if hasSpun && canUse}
+		<div class="flex flex-col items-center gap-2">
+			<button
+				type="button"
+				disabled={submittingUse || !isAuthenticated}
+				onclick={onUseCombination}
+				class="inline-flex items-center justify-center rounded-xl border-[3px] border-[var(--outline)] bg-[var(--accent)] px-5 py-2.5 text-sm font-bold text-[var(--text)] shadow-[0_4px_0_var(--outline)] transition-transform active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
+			>
+				{submittingUse ? 'Menyimpan...' : 'Pakai kombinasi ini'}
+			</button>
+			{#if !isAuthenticated}
+				<p class="text-xs opacity-75">
+					<a href="/login" class="font-semibold underline">Masuk</a> untuk menandai kombinasi sebagai terpakai.
+				</p>
+			{/if}
+		</div>
+	{/if}
+</section>
