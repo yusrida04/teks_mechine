@@ -31,7 +31,7 @@
 	}
 </script>
 
-<section class="results-section results-aligned-with-machine mt-6" aria-label="Hasil putaran">
+<section class="results-section results-aligned-with-machine mt-8" aria-label="Hasil putaran">
 	<div class="results-grid">
 		{#each REEL_LIST as meta, index (meta.key)}
 			{@const item = result[meta.key]}
