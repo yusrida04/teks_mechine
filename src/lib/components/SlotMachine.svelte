@@ -32,7 +32,7 @@
 </script>
 
 <section class="machine-stage" aria-label="Mesin slot teks">
-	<div class="machine-assembly">
+	<div class="machine-assembly machine-assembly-centered">
 		<div class="machine-cabinet">
 			<div class="cabinet-bulbs-top" aria-hidden="true">
 				{#each topBulbs as idx (idx)}

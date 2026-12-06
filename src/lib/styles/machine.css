@@ -39,6 +39,14 @@ body {
 	min-height: 0;
 }
 
+.page-header {
+	flex: 0 0 auto;
+}
+
+.machine-layout {
+	--machine-balance-offset: clamp(1.25rem, 3.25vw, 2rem);
+}
+
 .machine-stage {
 	position: relative;
 	display: flex;
@@ -58,7 +66,10 @@ body {
 	align-items: center;
 	width: 100%;
 	flex: none;
-	transform: translateX(calc(0rem - clamp(1.25rem, 3.25vw, 2rem)));
+}
+
+.machine-assembly-centered {
+	transform: translateX(calc(0rem - var(--machine-balance-offset)));
 }
 
 .results-section {
@@ -67,6 +78,10 @@ body {
 	margin-inline: auto;
 	align-self: center;
 	flex: none;
+}
+
+.results-aligned-with-machine {
+	transform: translateX(calc(0rem - var(--machine-balance-offset)));
 }
 
 .results-actions-slot {
@@ -85,10 +100,26 @@ body {
 	flex-direction: column;
 	align-items: center;
 	gap: 1rem;
+	max-width: 100%;
+}
+
+.results-actions > div {
+	max-width: 100%;
 }
 
 .results-actions > p {
+	max-width: 100%;
 	text-align: center;
+	overflow-wrap: anywhere;
+}
+
+.reel-title {
+	display: flex;
+	min-height: 1.25rem;
+	align-items: center;
+	justify-content: center;
+	white-space: nowrap;
+	font-size: clamp(0.62rem, 2.8vw, 0.875rem);
 }
 
 /* Layer 1: Kabinet */
@@ -247,6 +278,11 @@ body {
 	transition: filter 160ms ease-out;
 }
 
+.reel-item.is-font-option {
+	padding-inline: clamp(0.2rem, 0.6vw, 0.45rem);
+	font-size: clamp(0.65rem, 1.6vw, 0.95rem);
+}
+
 .reel-item-text {
 	display: -webkit-box;
 	-webkit-line-clamp: 2;
@@ -369,33 +405,35 @@ body {
 }
 
 @media (max-height: 760px) {
-	:root {
-		--reel-row-height: clamp(3.5rem, 9vh, 5rem);
-	}
-
 	.page-shell {
-		padding-block: clamp(0.75rem, 3vh, 1.5rem);
+		padding-block: clamp(0.5rem, 2.4vh, 1.25rem);
 	}
 
 	.page-shell > .page-header {
-		margin-bottom: clamp(0.75rem, 3vh, 1.5rem);
-	}
-
-	.machine-cabinet {
-		padding-block: clamp(1rem, 3vh, 1.75rem);
-	}
-
-	.machine-frame {
-		padding-block: clamp(0.5rem, 1.5vh, 0.9rem);
-	}
-
-	.result-card {
-		min-height: clamp(3.75rem, 8vh, 4.75rem);
-		padding-block: clamp(0.5rem, 1vh, 0.75rem);
+		margin-bottom: clamp(0.5rem, 2vh, 1rem);
 	}
 
 	.page-main .results-section {
-		margin-top: clamp(0.75rem, 2vh, 1.25rem);
+		margin-top: clamp(0.5rem, 2vh, 1rem);
+	}
+
+	.results-actions-slot {
+		margin-top: clamp(0.5rem, 2vh, 1rem);
+	}
+}
+
+@media (max-height: 560px) {
+	.page-shell {
+		padding-block: 0.5rem;
+	}
+
+	.page-shell > .page-header {
+		margin-bottom: 0.5rem;
+	}
+
+	.page-main .results-section,
+	.results-actions-slot {
+		margin-top: 0.5rem;
 	}
 }
 

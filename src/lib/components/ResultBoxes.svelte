@@ -31,7 +31,7 @@
 	}
 </script>
 
-<section class="results-section mt-6" aria-label="Hasil putaran">
+<section class="results-section results-aligned-with-machine mt-6" aria-label="Hasil putaran">
 	<div class="results-grid">
 		{#each REEL_LIST as meta, index (meta.key)}
 			{@const item = result[meta.key]}
@@ -66,12 +66,12 @@
 							type="button"
 							disabled={submittingUse || !isAuthenticated}
 							onclick={onUseCombination}
-							class="inline-flex items-center justify-center rounded-xl border-[3px] border-[var(--outline)] bg-[var(--accent)] px-5 py-2.5 text-sm font-bold text-[var(--text)] shadow-[0_4px_0_var(--outline)] transition-transform active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
+							class="inline-flex max-w-full items-center justify-center rounded-xl border-[3px] border-[var(--outline)] bg-[var(--accent)] px-5 py-2.5 text-center text-sm font-bold text-[var(--text)] shadow-[0_4px_0_var(--outline)] transition-transform active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
 						>
 							{submittingUse ? 'Menyimpan...' : 'Pakai kombinasi ini'}
 						</button>
 						{#if !isAuthenticated}
-							<p class="text-xs opacity-75">
+							<p class="max-w-full text-center text-xs opacity-75">
 								<a href="/login" class="font-semibold underline">Masuk</a> untuk menandai kombinasi sebagai terpakai.
 							</p>
 						{/if}

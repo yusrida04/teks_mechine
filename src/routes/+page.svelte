@@ -200,7 +200,7 @@
 		</div>
 	</header>
 
-	<main class="page-main flex flex-1 flex-col items-center justify-center">
+	<main class="page-main machine-layout flex w-full flex-1 flex-col items-center justify-center">
 		<SlotMachine
 			{optionsByReel}
 			result={currentResult}

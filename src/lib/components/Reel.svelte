@@ -188,7 +188,7 @@
 </script>
 
 <div class="reel-column">
-	<div class="text-center text-xs font-semibold tracking-wide text-[var(--reel-bg)] uppercase sm:text-sm">
+	<div class="reel-title text-center text-xs font-semibold tracking-wide text-[var(--reel-bg)] uppercase sm:text-sm">
 		{title}
 	</div>
 
@@ -206,7 +206,11 @@
 			ontransitionend={handleSpinTransitionEnd}
 		>
 			{#each strip as item, idx (`${item.id}-${idx}`)}
-				<div class="reel-item" style:font-family={getItemFont(item.label)}>
+				<div
+					class="reel-item"
+					class:is-font-option={reel === 'font'}
+					style:font-family={getItemFont(item.label)}
+				>
 					<span class="reel-item-text">{item.label}</span>
 				</div>
 			{/each}
@@ -218,7 +222,7 @@
 		disabled={spinning || !selected}
 		onclick={() => onToggleHold(reel)}
 		aria-pressed={held}
-		class="mx-auto inline-flex min-h-8 w-full items-center justify-center rounded-lg border-2 border-[var(--outline)] px-2 py-1 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm {held
+		class="mx-auto inline-flex min-h-8 w-full items-center justify-center whitespace-nowrap rounded-lg border-2 border-[var(--outline)] px-2 py-1 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm {held
 			? 'bg-[var(--accent)] text-[var(--text)]'
 			: 'bg-[var(--reel-bg)] text-[var(--text)] hover:bg-[var(--gold-light)]'}"
 	>
